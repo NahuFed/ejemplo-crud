@@ -1,0 +1,16 @@
+{
+  "emails": [
+    {
+      "id": 1,
+      "nombre": "Ana",
+      "email": "ana@mail.com",
+      "suscripto": true
+    },
+    {
+      "id": 2,
+      "nombre": "Lucas",
+      "email": "lucas@mail.com",
+      "suscripto": false
+    }
+  ]
+}

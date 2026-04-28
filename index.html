@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD de Emails - Ejemplo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>CRUD de Emails</h1>
+      <p>Ejemplo base con separacion por responsabilidades: utils, ui y api.</p>
+    </header>
+
+    <section class="card">
+      <h2 id="form-title">Agregar email</h2>
+
+      <form id="email-form" novalidate>
+        <input type="hidden" id="email-id">
+
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Ej: Ana" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Ej: ana@mail.com" required>
+        </div>
+
+        <label class="checkbox">
+          <input id="suscripto" name="suscripto" type="checkbox" checked>
+          Suscripto
+        </label>
+
+        <div class="actions">
+          <button type="submit">Guardar</button>
+          <button type="button" id="cancel-btn" hidden>Cancelar edicion</button>
+        </div>
+      </form>
+
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Listado</h2>
+        <strong id="total-emails">Total: 0</strong>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Suscripto</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="emails-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
