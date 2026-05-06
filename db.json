@@ -1,16 +1,41 @@
 {
   "emails": [
     {
-      "id": 1,
       "nombre": "Ana",
       "email": "ana@mail.com",
-      "suscripto": true
+      "suscripto": true,
+      "id": "1"
     },
     {
-      "id": 2,
-      "nombre": "Lucas",
+      "nombre": "Lucas Pato",
       "email": "lucas@mail.com",
-      "suscripto": false
+      "suscripto": true,
+      "id": "2"
+    },
+    {
+      "nombre": "asdsad",
+      "email": "asdsad@asd.com",
+      "suscripto": true,
+      "id": "qWSKhzW_N2c"
+    },
+    {
+      "nombre": "asdasd",
+      "email": "nahufed@gmail.com",
+      "suscripto": true,
+      "id": "ko0b4Xno6LU"
+    },
+    {
+      "nombre": "asdasd",
+      "email": "nahufed@gmail.com",
+      "suscripto": true,
+      "id": "pr6SyzlaAEI"
+    },
+    {
+      "nombre": "nuevo",
+      "email": "nahufedasd@gmail.com",
+      "suscripto": true,
+      "id": "QNbsBuO487o"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

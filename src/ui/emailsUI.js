@@ -9,18 +9,52 @@ const messageEl = document.getElementById("message");
 const emailsList = document.getElementById("emails-list");
 const totalEmailsEl = document.getElementById("total-emails");
 
+/**
+ * @typedef {Object} EmailPayload
+ * @property {string} nombre
+ * @property {string} email
+ * @property {boolean} suscripto
+ */
+
+/**
+ * @typedef {Object} EmailItem
+ * @property {string|number} id
+ * @property {string} nombre
+ * @property {string} email
+ * @property {boolean} suscripto
+ */
+
+/**
+ * Enlaza el submit del formulario con el handler del controlador.
+ * @param {(event: SubmitEvent) => void|Promise<void>} handler
+ * @returns {void}
+ */
 export function bindFormSubmit(handler) {
   form.addEventListener("submit", handler);
 }
 
+/**
+ * Enlaza el click del boton cancelar.
+ * @param {(event: MouseEvent) => void} handler
+ * @returns {void}
+ */
 export function bindCancel(handler) {
   cancelBtn.addEventListener("click", handler);
 }
 
+/**
+ * Enlaza los clicks de la tabla (delegacion de eventos).
+ * @param {(event: MouseEvent) => void|Promise<void>} handler
+ * @returns {void}
+ */
 export function bindListActions(handler) {
   emailsList.addEventListener("click", handler);
 }
 
+/**
+ * Toma el estado actual del formulario y lo devuelve como payload.
+ * @returns {EmailPayload}
+ */
 export function getFormData() {
   return {
     nombre: nombreInput.value.trim(),
@@ -29,20 +63,38 @@ export function getFormData() {
   };
 }
 
+/**
+ * Obtiene el id del registro en edicion.
+ * @returns {string}
+ */
 export function getEditingId() {
   return idInput.value;
 }
 
+/**
+ * Muestra un mensaje de estado al usuario.
+ * @param {string} text
+ * @param {"ok"|"error"} [type="ok"]
+ * @returns {void}
+ */
 export function showMessage(text, type = "ok") {
   messageEl.textContent = text;
   messageEl.className = `message ${type}`;
 }
 
+/**
+ * Limpia el area de mensajes.
+ * @returns {void}
+ */
 export function clearMessage() {
   messageEl.textContent = "";
   messageEl.className = "message";
 }
 
+/**
+ * Configura el formulario para crear un nuevo registro.
+ * @returns {void}
+ */
 export function setCreateMode() {
   form.reset();
   idInput.value = "";
@@ -51,6 +103,11 @@ export function setCreateMode() {
   cancelBtn.hidden = true;
 }
 
+/**
+ * Configura el formulario para editar un registro existente.
+ * @param {EmailItem} emailItem
+ * @returns {void}
+ */
 export function setEditMode(emailItem) {
   idInput.value = emailItem.id;
   nombreInput.value = emailItem.nombre;
@@ -60,6 +117,11 @@ export function setEditMode(emailItem) {
   cancelBtn.hidden = false;
 }
 
+/**
+ * Renderiza todas las filas de la tabla.
+ * @param {EmailItem[]} emailItems
+ * @returns {void}
+ */
 export function renderRows(emailItems) {
   totalEmailsEl.textContent = `Total: ${emailItems.length}`;
 

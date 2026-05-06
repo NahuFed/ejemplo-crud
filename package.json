@@ -1,0 +1,22 @@
+{
+  "name": "ejemplo-crud",
+  "version": "1.0.0",
+  "description": "Proyecto de ejemplo minimal para practicar CRUD con json-server y JavaScript modular.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "json-server --watch db.json --port 3000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NahuFed/ejemplo-crud.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/NahuFed/ejemplo-crud/issues"
+  },
+  "homepage": "https://github.com/NahuFed/ejemplo-crud#readme"
+}
